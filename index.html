@@ -1,414 +1,160 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="theme-color" content="#00675E">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="NisitKU">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-  <title>NisitKU</title>
-
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="img/icon-512.png">
-  <link rel="apple-touch-icon" href="img/icon-180.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
-  <link rel="apple-touch-icon" sizes="512x512" href="img/icon-512.png">
-  <link rel="apple-touch-startup-image" href="img/load.png">
-  <link rel="preload" as="image" href="img/load.png">
-  <link rel="stylesheet" href="lib/ngToast/bootstrap.css" />
-  <link rel="stylesheet" href="lib/ngToast/ngToast.min.css" />
-  <link rel="stylesheet" href="lib/ngToast/ngToast-animations.min.css" />
-
-  <link rel="stylesheet" href="lib/FlexCalendar/flex-calendar.css">
-  <link href="lib/ionic/css/ionic.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link rel='stylesheet' type="text/css" href="css/stylecard.css">
-  </link>
-  <link rel='stylesheet' type="text/css" href="css/stylepage.css">
-  </link>
-  <link href="css/font-awesome.css" rel="stylesheet">
-
-  <!-- ionic/angularjs js -->
-  <script src="lib/ionic/js/ionic.bundle.js"></script>
-  <script src="lib/ionic/js/angular-filter.min.js"></script>
-  <script src="lib/ionic/js/angular-sanitize.js"></script>
-
-  <script src="lib/FlexCalendar/angular-translate.js"></script>
-  <script src="lib/FlexCalendar/flex-calendar.js"></script>
-  <script src="lib/ngCordova/dist/ng-cordova.js"></script>
-
-  <script src="lib/ngToast/angular-animate.min.js"></script>
-  <script src="lib/ngToast/ngToast.min.js"></script>
-
-  <!-- cordova script (this will be a 404 during development) -->
-  <script src="cordova.js"></script>
-  <!-- your app's js -->
-  <script src="js/app.js"></script>
-  <script src="js/mock_notext.js?v=20261109_v5"></script>
-  <script src="js/controllers.js?v=20261109_v5"></script>
-
-  <script src="js/EventModule.js"></script>
-  <script src="js/EventCtl.js"></script>
-
-  <script src="js/NisitModule.js"></script>
-  <script src="js/NisitCtl.js"></script>
-
-  <script src="js/KuLibraryModule.js"></script>
-  <script src="js/KuLibraryCtl.js"></script>
-
-  <script src="js/CheckInModule.js"></script>
-  <script src="js/CheckInCtl.js"></script>
-  <script src="js/CheckInServices.js"></script>
-
-  <script src="js/notificationModule.js"></script>
-  <script src="js/notification.js"></script>
-  <script src="js/notification-service.js"></script>
-
-  <script src="js/ExamScoreModule.js"></script>
-  <script src="js/ExamScoreCtl.js"></script>
-
-  <script src="js/VoteModule.js"></script>
-  <script src="js/VoteCtl.js"></script>
-  <script src="js/VoteServices.js"></script>
-
-  <script src="js/PrModule.js"></script>
-  <script src="js/PrServices.js"></script>
-
-  <style>
-    html, body {
-      background-color: #04655e;
-      /* ใส่รหัสสีเดียวกับที่ตั้งไว้ใน theme-color */
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-
-    }
-
-
-    .my-toast {
-      font-family: 'Quark';
-      background-color: #FFFFFF;
-      border-radius: 4px;
-      box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
-      margin-bottom: 20px;
-    }
-
-    .my-toast .alert {
-      margin-bottom: 0px;
-      width: 90vw;
-      text-align: left;
-    }
-
-    .my-toast .item {
-      border-width: 0px;
-      background: none;
-    }
-
-    .slide-in-down {
-      -webkit-transform: translate3d(0, -100%, 0);
-      transform: translate3d(0, -100%, 0);
-    }
-
-    .slide-in-down.ng-enter,
-    .slide-in-down>.ng-enter {
-      -webkit-transition: all cubic-bezier(0.1, 0.7, 0.1, 1) 400ms;
-      transition: all cubic-bezier(0.1, 0.7, 0.1, 1) 400ms;
-    }
-
-    .slide-in-down.ng-enter-active,
-    .slide-in-down>.ng-enter-active {
-      -webkit-transform: translate3d(0, 0, 0);
-      transform: translate3d(0, 0, 0);
-    }
-
-    .slide-in-down.ng-leave,
-    .slide-in-down>.ng-leave {
-      -webkit-transition: all ease-in-out 250ms;
-      transition: all ease-in-out 250ms;
-    }
-
-    a:link {
-      text-decoration: none;
-    }
-
-    a:visited {
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: none;
-    }
-
-    a:active {
-      text-decoration: none;
-    }
-
-    .remove-blur {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 12px;
-      z-index: 2147483647;
-      pointer-events: none;
-      background-color: #04655e;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-
-    * {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
-    }
-
-    /* Login overlay */
-    #ku-login-overlay {
-      position: fixed; inset: 0; z-index: 99999;
-      background: #00675E;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-    }
-    #ku-login-overlay img { width: 90px; height: 90px; border-radius: 20px; margin-bottom: 18px; }
-    #ku-login-overlay h2 { color: #fff; font-size: 1.5em; margin: 0 0 6px; font-weight: 700; }
-    #ku-login-overlay p  { color: rgba(255,255,255,0.75); font-size: 0.9em; margin: 0 0 28px; }
-    #ku-login-overlay input {
-      width: 260px; padding: 14px 16px; border-radius: 12px; border: none;
-      font-size: 1em; outline: none; margin-bottom: 12px;
-      background: rgba(255,255,255,0.15); color: #fff;
-    }
-    #ku-login-overlay input::placeholder { color: rgba(255,255,255,0.6); }
-    #ku-login-overlay button {
-      width: 292px; padding: 14px; border-radius: 12px; border: none;
-      background: #fff; color: #00675E; font-size: 1em; font-weight: 700;
-      cursor: pointer;
-    }
-    #ku-login-overlay .ku-err { color: #ffcccc; font-size: 0.85em; margin-top: 8px; min-height: 20px; }
-
-    /* PWA Force Home Screen Gate */
-    #pwa-install-gate {
-      position: fixed; inset: 0; z-index: 2147483647;
-      background: #00675E;
-      color: white;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 24px;
-      text-align: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    #pwa-install-gate img {
-      width: 86px; height: 86px; border-radius: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
-    #pwa-install-gate h2 {
-      color: #fff; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px;
-    }
-    .pwa-instruction-card {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 18px 20px;
-      max-width: 320px;
-      margin-top: 18px;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.95);
-      text-align: left;
-    }
-    .pwa-arrow-down {
-      position: absolute;
-      bottom: 24px;
-      font-size: 28px;
-      animation: bounce 1.4s infinite ease-in-out;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(10px); }
-    }
-
-    /* Official NisitKU Launch / Loading Screen */
-    #app-loading-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 2147483647;
-      background: #f7f7f7 url('img/load.png') no-repeat center center;
-      background-size: cover;
-      opacity: 1;
-      transition: opacity 0.4s ease-out;
-      pointer-events: none;
-    }
-  </style>
-</head>
-
-<body ng-app="starter" ng-controller="AppCtrl">
-  <!-- Official NisitKU Launch / Loading Screen -->
-  <div id="app-loading-screen"></div>
-
-  <!-- PWA Install Enforcement Gate -->
-  <div id="pwa-install-gate" style="display:none;">
-    <img src="img/icon-180.png" alt="NisitKU Logo">
-    <h2>NisitKU</h2>
-    <span style="font-size:0.85rem; color:rgba(255,255,255,0.7); letter-spacing:0.5px;">KASETSART UNIVERSITY</span>
-
-    <div class="pwa-instruction-card" id="pwa-instruction-text">
-      กรุณาเพิ่มแอปไปยังหน้าจอโฮมเพื่อเข้าใช้งาน
-    </div>
-
-    <!-- Android Install Button -->
-    <button id="pwa-android-btn" style="display:none; margin-top:20px; width:280px; padding:14px; border-radius:12px; border:none; background:#fff; color:#00675E; font-size:1rem; font-weight:700; cursor:pointer;">
-      📲 เพิ่มไปยังหน้าจอโฮม
-    </button>
-
-    <!-- iOS Arrow indicator -->
-    <div class="pwa-arrow-down" id="pwa-ios-arrow" style="display:none;">
-      ⬇️ แตะปุ่มแชร์ด้านล่าง
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var loader = document.getElementById('app-loading-screen');
-      function hideLoader(immediate) {
-        if (!loader) return;
-        if (immediate) {
-          loader.style.display = 'none';
-        } else {
-          loader.style.opacity = '0';
-          loader.style.pointerEvents = 'none';
-          setTimeout(function() {
-            if (loader.parentNode) loader.parentNode.removeChild(loader);
-          }, 450);
-        }
-      }
-
-      // 1. Check if running standalone from home screen
-      var isStandalone = (window.navigator.standalone === true) || 
-                         (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-                         (window.location.search.indexOf('dev=1') !== -1);
-
-      if (!isStandalone) {
-        // Enforce Install: Show gate and prevent angular boot
-        hideLoader(true);
-        document.body.removeAttribute('ng-app');
-        var gate = document.getElementById('pwa-install-gate');
-        var text = document.getElementById('pwa-instruction-text');
-        var btn = document.getElementById('pwa-android-btn');
-        var arrow = document.getElementById('pwa-ios-arrow');
-        gate.style.display = 'flex';
-
-        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-
-        if (isIOS) {
-          text.innerHTML = '<b>วิธีเปิดใช้งาน:</b><br>' +
-            '1. แตะปุ่ม <b>แชร์</b> (ไอคอนสี่เหลี่ยมลูกศรชี้ขึ้น <b>⎋</b>) ที่แถบด้านล่างของ Safari<br>' +
-            '2. เลื่อนลงแล้วเลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b> (Add to Home Screen)<br>' +
-            '3. เข้าใช้งานผ่านไอคอนบนหน้าจอโฮม';
-          arrow.style.display = 'block';
-        } else {
-          // Android / Chrome PWA prompt
-          var deferredPrompt = null;
-          text.innerHTML = '<b>ระบบบังคับเปิดผ่านหน้าจอโฮม</b><br>แตะปุ่มด้านล่างเพื่อเพิ่ม NisitKU ไปยังหน้าจอโฮมของอุปกรณ์';
-          window.addEventListener('beforeinstallprompt', function (e) {
-            e.preventDefault();
-            deferredPrompt = e;
-            btn.style.display = 'block';
-            btn.onclick = function () {
-              if (deferredPrompt) {
-                deferredPrompt.prompt();
-              }
-            };
-          });
-          // Show button even if beforeinstallprompt is delayed
-          setTimeout(function() {
-            btn.style.display = 'block';
-          }, 800);
-          btn.onclick = function() {
-            if (deferredPrompt) {
-              deferredPrompt.prompt();
-            } else {
-              alert('กรุณากดเมนู 3 จุดของเบราว์เซอร์ แล้วเลือก "เพิ่มลงในหน้าจอหลัก" (Add to Home screen)');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แจ้งเปลี่ยนลิงก์การใช้งานใหม่ - @rpwitless</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Prompt และ Kanit จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                    }
+                }
             }
-          };
         }
-        return;
-      }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
 
-      // 2. If standalone: Check if card_slug is set
-      var slug = localStorage.getItem('card_slug');
-      if (!slug) {
-        hideLoader(true);
-        var overlay = document.getElementById('ku-login-overlay');
-        overlay.style.display = 'flex';
-        document.body.removeAttribute('ng-app');
-        document.getElementById('ku-login-btn').addEventListener('click', function () {
-          var val = (document.getElementById('ku-card-input').value || '').trim().toLowerCase().replace(/\s+/g, '_');
-          var errEl = document.getElementById('ku-login-err');
-          errEl.textContent = '';
-          if (!val) { errEl.textContent = 'กรุณาใส่ชื่อการ์ด'; return; }
-          var found = false;
-          var candidates = ['cards/' + val + '.json', 'img/' + val + '.json'];
-          for (var i = 0; i < candidates.length; i++) {
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', candidates[i], false);
-            try { xhr.send(); } catch(e) {}
-            if (xhr.status === 200 || xhr.status === 0) { found = true; break; }
-          }
-          if (!found) { errEl.textContent = 'ไม่พบการ์ดชื่อ "' + val + '"'; return; }
-          localStorage.setItem('card_slug', val);
-          window.location.reload();
-        });
-        document.getElementById('ku-card-input').addEventListener('keydown', function(e) {
-          if (e.key === 'Enter') document.getElementById('ku-login-btn').click();
-        });
-      } else {
-        // Smoothly dismiss loading screen after app components initialize
-        setTimeout(function() {
-          hideLoader(false);
-        }, 1300);
-      }
-    })();
-  </script>
-  <div class="remove-blur" aria-hidden="true"></div>
-  <toast></toast>
-  <ion-header-bar align-title="left" class="bar-dark" style="background-color:#00675E">
-    <div class="buttons" side="left">
-      <a ng-click="backHome()" class="button button-icon" style="display:inline-flex; align-items:center;">
-        <img class="home-img" src="./img/home_logo.png">
-      </a>
+    <!-- ตกแต่งพื้นหลังด้วยวงกลมเบลอสร้างมิติ -->
+    <div class="fixed top-[-10%] left-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-purple-300/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-pink-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- กล่องข้อความแจ้งเตือนหลัก (Card) -->
+    <main class="relative z-10 w-full max-w-md bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl shadow-slate-200/80 border border-white p-6 sm:p-10 text-center transition-all duration-300">
+        
+        <!-- ไอคอนแจ้งเตือนด้านบน -->
+        <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-0.5 shadow-lg shadow-pink-500/20 mb-6 flex items-center justify-center">
+            <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                <!-- ไอคอนรูปลิงก์ / ย้ายระบบ -->
+                <svg class="w-10 h-10 text-pink-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ป้ายกำกับสถานะ -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-pink-600 text-xs sm:text-sm font-medium mb-4">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+            อัปเดตระบบใหม่
+        </div>
+
+        <!-- หัวข้อหลัก -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+            เปลี่ยนลิ้งค์ใช้งาน
+        </h1>
+
+        <!-- คำอธิบาย -->
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+            ลิ้งค์นี้ไม่สามารถใช้งานได้แล้ว<br class="hidden sm:inline">
+            โปรดติดต่อเพื่อรับลิ้งค์ใหม่
+        </p>
+
+        <!-- กลุ่มปุ่มดำเนินการ -->
+        <div class="space-y-3.5">
+            <!-- ปุ่มหลัก: สไตล์ Instagram Gradient -->
+            <a href="https://www.instagram.com/rpwitless" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="group relative w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-2xl text-white font-medium text-base sm:text-lg bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 hover:from-purple-700 hover:via-pink-700 hover:to-orange-600 shadow-lg shadow-pink-500/30 hover:shadow-xl hover:shadow-pink-500/40 active:scale-[0.98] transition-all duration-200">
+                
+                <!-- ไอคอน Instagram SVG -->
+                <svg class="w-6 h-6 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram (@rpwitless)</span>
+            </a>
+
+        
+            </button>
+        </div>
+
+        <!-- ช่องแสดง URL สำรองขนาดเล็กเพื่อความชัดเจน -->
+
+    </main>
+
+    <!-- กล่องแจ้งเตือนแบบ Toast เมื่อคัดลอกสำเร็จ -->
+    <div id="toast" 
+         role="alert"
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+        <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500 text-white">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </span>
+        <span>คัดลอกลิงก์เรียบร้อยแล้ว!</span>
     </div>
-    <div class="title">
-    </div>
-    <div class="buttons" side="right">
-      <a class="button button-icon" ng-click="login()" ng-if="iconLogin">Login</a>
 
-      <button class="button button-icon ion-ios-bell-outline" ng-click="goNotification()" ng-if="!iconLogin"></button>
+    <!-- สคริปต์จัดการการคัดลอกลิงก์และการแสดงผลแจ้งเตือน -->
+    <script>
+        const TARGET_URL = "https://www.instagram.com/rpwitless";
+        let toastTimeout;
 
-      <a href="#/nisit/card" ng-show="iconProfile" style="display:inline-flex; align-items:center;">
-        <img class="header-img" ng-src="{{img_profile}}">
-        <font style="color:white;font-size:19px; margin-left:6px;"> {{name_en}}</font>
-      </a>
+        function copyLink() {
+            // สร้าง element input ชั่วคราวเพื่อรองรับการคัดลอกในทุกเบราว์เซอร์และ iFrame
+            const tempInput = document.createElement("input");
+            tempInput.value = TARGET_URL;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999); // สำหรับอุปกรณ์พกพา
 
-      <a ng-click="openMoreModal();" ng-show="iconProfile" style="display:inline-flex; align-items:center;">
-        <i class="icon ion-navicon"
-          style="color:white;font-size:36px;padding-right:10px;padding-left:12px;"></i>
-      </a>
-    </div>
-  </ion-header-bar>
+            try {
+                const successful = document.execCommand("copy");
+                if (successful) {
+                    showCopySuccess();
+                }
+            } catch (err) {
+                console.error("ไม่สามารถคัดลอกข้อความได้:", err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
 
-  <ion-nav-view>
+        function showCopySuccess() {
+            const copyBtn = document.getElementById("copyBtn");
+            const copyBtnText = document.getElementById("copyBtnText");
+            const copyIcon = document.getElementById("copyIcon");
+            const checkIcon = document.getElementById("checkIcon");
+            const toast = document.getElementById("toast");
 
-  </ion-nav-view>
+            // เปลี่ยนสถานะปุ่มชั่วคราว
+            copyBtn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-200/80");
+            copyBtn.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+            copyBtnText.textContent = "คัดลอกลิงก์แล้ว";
+            copyIcon.classList.add("hidden");
+            checkIcon.classList.remove("hidden");
+
+            // แสดง Toast แจ้งเตือนด้านล่าง
+            toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            // ล้าง timer เดิมหากมีการกดซ้ำ
+            clearTimeout(toastTimeout);
+
+            // คืนค่าเดิมหลังจากผ่านไป 2.5 วินาที
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+
+                copyBtn.classList.add("bg-slate-100", "text-slate-700", "border-slate-200/80");
+                copyBtn.classList.remove("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+                copyBtnText.textContent = "คัดลอกลิงก์สำรอง";
+                copyIcon.classList.remove("hidden");
+                checkIcon.classList.add("hidden");
+            }, 2500);
+        }
+    </script>
 </body>
-
 </html>
